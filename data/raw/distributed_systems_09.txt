@@ -1,0 +1,6 @@
+TITLE: gRPC, Protocol Buffers, and HTTP/2 Multiplexing
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_09
+============================================================
+
+gRPC is a high-performance RPC framework developed by Google using Protocol Buffers binary serialization. Operating over HTTP/2, gRPC benefits from binary framing, header compression (HPACK), and bidirectional stream multiplexing over a single TCP connection, reducing inter-service serialization overhead compared to JSON over HTTP/1.1.

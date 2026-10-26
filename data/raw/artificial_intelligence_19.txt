@@ -1,0 +1,6 @@
+TITLE: Hallucination Detection via Semantic Entropy and Consistency Checks
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_19
+============================================================
+
+Hallucinations arise when LLMs generate syntactically fluent but factually untrue assertions. Semantic entropy quantifies uncertainty by clustering multiple model responses into semantic equivalent classes. High semantic entropy indicates model doubt, signaling that external verification or retrieval fallback is necessary.

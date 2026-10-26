@@ -1,0 +1,6 @@
+TITLE: Protein Structure Prediction with AlphaFold and ESMFold
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_03
+============================================================
+
+AlphaFold2 revolutionized structural biology by predicting 3D atomic coordinates of proteins directly from primary amino acid sequences. The architecture combines Evoformer modules (modeling evolutionary co-variation from Multiple Sequence Alignments) with invariant point attention (IPA). Language model approaches like ESMFold replace MSAs with massive protein language model embeddings, generating structure predictions 60x faster.

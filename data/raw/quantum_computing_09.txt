@@ -1,0 +1,6 @@
+TITLE: Quantum Annealing and the Ising Hamiltonian
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_09
+============================================================
+
+Quantum annealing solves combinatorial optimization problems by mapping cost functions onto an Ising spin-glass Hamiltonian. The system initializes in the ground state of a simple transverse field Hamiltonian and transitions adiabatically toward the problem Hamiltonian. Quantum tunneling allows states to pass through narrow energy barriers faster than classical thermal simulated annealing.

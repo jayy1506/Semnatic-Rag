@@ -1,0 +1,6 @@
+TITLE: Transformer Attention Mechanisms and Self-Attention Scalability
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_01
+============================================================
+
+The Transformer architecture replaces recurrent neural networks with multi-head self-attention mechanisms. The core formula calculates Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k)) * V. Because standard self-attention exhibits quadratic complexity O(N^2) in sequence length N, optimizations such as FlashAttention-2 exploit SRAM tiling and GPU memory hierarchy to reduce memory bandwidth bottlenecks. Linear attention variants like Performer and Linformer approximate the kernel matrix using random feature maps.

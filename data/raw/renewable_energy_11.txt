@@ -1,0 +1,6 @@
+TITLE: Bifacial Photovoltaic Modules and Albedo Optimization
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_11
+============================================================
+
+Bifacial solar panels harvest sunlight from both front and rear surfaces, capturing reflected diffuse ground irradiance (albedo). Deploying bifacial modules on high-albedo surfaces (white gravel, snow, or reflective membranes) increases specific energy yield by 10% to 25%. Single-axis solar trackers paired with bifacial panels maximize daily generation profiles.

@@ -1,0 +1,6 @@
+TITLE: Service Mesh Architecture: Envoy Proxy and Istio
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_11
+============================================================
+
+A service mesh decouples operational network concerns from application business logic. Istio deploys Envoy as a sidecar proxy alongside application containers. Envoy transparently intercepts traffic to enforce mutual TLS (mTLS), canary traffic shifting, rate limiting, and fault injection.

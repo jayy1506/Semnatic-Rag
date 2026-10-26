@@ -1,0 +1,6 @@
+TITLE: Shor's Algorithm for Integer Factorization and Cryptographic Impact
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_03
+============================================================
+
+Shor's algorithm factors an integer N in polynomial time O((log N)^2 (log log N) (log log log N)) using the Quantum Fourier Transform (QFT). By efficiently solving the hidden subgroup period-finding problem, Shor's algorithm threatens classical public-key cryptography including RSA and Elliptic Curve Cryptography (ECC), driving the transition to post-quantum lattice-based standards.

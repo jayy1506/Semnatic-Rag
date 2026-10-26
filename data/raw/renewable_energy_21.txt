@@ -1,0 +1,6 @@
+TITLE: Solar Photovoltaic Recycling and Silicon Purification
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_21
+============================================================
+
+Decommissioning gigawatts of aging photovoltaic modules requires circular recycling processes. Thermal delamination at 500 degrees Celsius burns off EVA encapsulant polymers, liberating tempered glass and solar cells. Chemical leaching separates silver, copper, and lead, while acid etching purifies metallurgical-grade silicon back to solar-grade feedstock.

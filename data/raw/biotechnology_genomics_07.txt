@@ -1,0 +1,6 @@
+TITLE: Epigenetics: DNA Methylation and Histone Post-Translational Modifications
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_07
+============================================================
+
+Epigenetic mechanisms regulate gene expression without altering the underlying DNA sequence. DNA methyltransferases transfer methyl groups to cytosine residues at CpG islands, generally repressing transcription. Histone acetyltransferases (HATs) add acetyl groups to lysine residues, opening chromatin into active euchromatin, while Histone Deacetylases (HDACs) condense chromatin into transcriptionally silent heterochromatin.

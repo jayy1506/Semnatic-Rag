@@ -1,0 +1,6 @@
+TITLE: Magic State Distillation in Fault-Tolerant Quantum Circuits
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_21
+============================================================
+
+The Eastin-Knill theorem proves that no quantum error-correcting code can implement a universal set of gates using purely transversal (fault-tolerant) operations. Surface codes implement Clifford gates transversally, but non-Clifford T-gates require magic states |T> = (|0> + e^(i*pi/4)|1>) / sqrt(2). Magic state distillation purifies noisy ancillary states into high-fidelity magic states via iterative error projection circuits.

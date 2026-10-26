@@ -1,0 +1,6 @@
+TITLE: Quantum Decoherence: T1 Relaxation and T2 Dephasing
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_13
+============================================================
+
+Decoherence describes the irreversible loss of quantum information caused by environmental coupling. T1 represents the longitudinal relaxation time (energy decay from state |1> to ground state |0>). T2 represents transverse dephasing time, capturing loss of quantum phase coherence due to magnetic fluctuations. Maximizing T2 is vital for deep circuits.

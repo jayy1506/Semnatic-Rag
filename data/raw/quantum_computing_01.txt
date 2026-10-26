@@ -1,0 +1,6 @@
+TITLE: Qubits and Quantum Superposition Principles
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_01
+============================================================
+
+A classical bit exists in state 0 or 1. A quantum bit (qubit) exists in a coherent superposition state |psi> = alpha|0> + beta|1>, where alpha and beta are complex probability amplitudes satisfying |alpha|^2 + |beta|^2 = 1. The Bloch sphere visualizes single-qubit states on a unit three-dimensional sphere, where rotations represent unitary quantum gates.

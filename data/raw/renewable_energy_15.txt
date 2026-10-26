@@ -1,0 +1,6 @@
+TITLE: Smart Grids, Microgrids, and Virtual Power Plants (VPP)
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_15
+============================================================
+
+Virtual Power Plants aggregate thousands of decentralized distributed energy resources (DERs)—residential solar, home batteries, EV chargers, and heat pumps. Cloud optimization algorithms coordinate assets to provide real-time frequency stabilization and demand response services, emulating the dispatch capability of traditional fossil fuel peaking plants.

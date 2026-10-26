@@ -1,0 +1,6 @@
+TITLE: Disaster Recovery: RTO, RPO, and Multi-Region Replication
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_23
+============================================================
+
+Disaster recovery planning evaluates Recovery Time Objective (RTO, duration before service returns) and Recovery Point Objective (RPO, allowable data loss window). Multi-region active-active deployments minimize RTO to near zero via DNS routing and geo-distributed replication.

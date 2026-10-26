@@ -1,0 +1,6 @@
+TITLE: Mitochondrial DNA Genetics and Heteroplasmy
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_23
+============================================================
+
+Mitochondria possess a circular double-stranded 16.5 kb genome encoding 13 respiratory chain subunits, 22 tRNAs, and 2 rRNAs. Unlike nuclear DNA, mtDNA is maternally inherited and lacks histone protection, resulting in elevated mutation rates. Heteroplasmy describes the co-existence of mutant and wild-type mtDNA within a single cell, with biochemical dysfunction emerging past threshold levels.

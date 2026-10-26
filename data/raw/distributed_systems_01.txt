@@ -1,0 +1,6 @@
+TITLE: Raft Consensus Algorithm: Leader Election and Log Replication
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_01
+============================================================
+
+The Raft consensus algorithm achieves fault-tolerant distributed state machine replication. A Raft cluster operates with a single elected leader that accepts client commands and replicates log entries to follower nodes. Elections use randomized heartbeats to avoid split-vote deadlocks. A log entry is committed once replicated across a quorum (majority) of active nodes, ensuring consistency despite network partitions.

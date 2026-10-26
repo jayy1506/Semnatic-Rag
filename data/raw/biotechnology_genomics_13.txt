@@ -1,0 +1,6 @@
+TITLE: Long-Read Sequencing: Oxford Nanopore and PacBio HiFi
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_13
+============================================================
+
+Long-read sequencing overcomes short-read limitations in resolving repetitive genomic regions, centromeres, and structural variants. Oxford Nanopore measures ionic current fluctuations as native DNA or RNA strands translocate through protein nanopores. Pacific Biosciences (PacBio) HiFi utilizes circular consensus sequencing to yield 15-20 kb reads with >99.9% base accuracy.

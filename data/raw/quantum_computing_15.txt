@@ -1,0 +1,6 @@
+TITLE: Photonic Quantum Computing and Measurement-Based Cluster States
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_15
+============================================================
+
+Photonic processors use photons as information carriers, operating at room temperature with minimal environmental thermal decoherence. Linear optical quantum computing uses beam splitters, phase shifters, and single-photon detectors. Measurement-based quantum computing generates large continuous-variable cluster states, performing computation via sequential adaptive measurements.

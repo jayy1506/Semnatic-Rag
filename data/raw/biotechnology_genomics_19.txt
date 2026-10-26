@@ -1,0 +1,6 @@
+TITLE: Telomeres, Telomerase, and Cellular Senescence
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_19
+============================================================
+
+Telomeres are repetitive hexanucleotide TTAGGG sequences capping chromosome ends to prevent chromosomal end-joining and genomic instability. Because DNA polymerases cannot fully replicate the 3' end (the end-replication problem), telomeres shorten with each mitotic division. Telomerase ribonucleoprotein extends telomeres in stem and germ cells; reactivation of telomerase is a hallmark of over 85% of human cancers.

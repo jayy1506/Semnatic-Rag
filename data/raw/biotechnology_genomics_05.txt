@@ -1,0 +1,6 @@
+TITLE: Single-Cell RNA Sequencing (scRNA-seq) and Cellular Heterogeneity
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_05
+============================================================
+
+Bulk RNA sequencing measures average gene expression across millions of cells, masking rare cell populations. scRNA-seq isolates individual cells in oil droplets (e.g., 10x Genomics Chromium platform). Each droplet contains a microgel bead carrying oligo-dT primers with unique cell barcodes and Unique Molecular Identifiers (UMIs), enabling single-cell transcriptomic mapping of tissue atlases and cancer microenvironments.

@@ -1,0 +1,6 @@
+TITLE: Quantum Simulation of Condensed Matter and Fermi-Hubbard Models
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_17
+============================================================
+
+Classical computers struggle to simulate correlated many-body quantum systems due to exponential Hilbert space growth (2^N). Feynman proposed that quantum systems simulate other quantum systems directly. Quantum simulators model the Fermi-Hubbard lattice model, shedding light on high-temperature superconductivity mechanisms.

@@ -1,0 +1,6 @@
+TITLE: Kubernetes Control Plane and Pod Scheduling Architecture
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_05
+============================================================
+
+The Kubernetes control plane comprises kube-apiserver, etcd, kube-scheduler, and kube-controller-manager. etcd provides durable, strongly consistent key-value storage for cluster state. The scheduler filters nodes via predicates (resource requests, taints, affinity) and scores remaining nodes to optimize workload placement.

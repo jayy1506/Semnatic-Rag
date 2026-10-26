@@ -1,0 +1,6 @@
+TITLE: Silicon Spin Qubits in Quantum Dots
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_23
+============================================================
+
+Silicon spin qubits confine single electrons or holes in electrostatically defined semiconductor quantum dots. Using isotopically purified Silicon-28 eliminates nuclear spin magnetic noise, extending spin coherence times to milliseconds. Silicon spin systems benefit directly from mature industrial semiconductor fabrication cleanrooms.

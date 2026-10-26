@@ -1,0 +1,6 @@
+TITLE: Prompt Engineering: Few-Shot In-Context Learning and Chain of Thought
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_13
+============================================================
+
+Few-shot prompting provides exemplary input-output pairs within the LLM prompt context to guide stylistic and structural outputs. Chain-of-Thought (CoT) prompting instructs models to output step-by-step rationales prior to the final answer. Self-consistency sampling generates multiple diverse reasoning paths and selects the marginal consensus answer via majority vote.

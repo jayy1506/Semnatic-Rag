@@ -1,0 +1,6 @@
+TITLE: Database Replication: Asynchronous, Synchronous, and Semi-Synchronous
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_19
+============================================================
+
+Primary-replica database replication models determine durability and write latency tradeoffs. Synchronous replication blocks write returns until replicas confirm durability, guaranteeing zero data loss (RPO=0) at higher latency. Semi-synchronous replication waits for at least one replica confirmation before acknowledging the client.

@@ -1,0 +1,6 @@
+TITLE: Serverless Computing and Cold Start Latency Optimization
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_17
+============================================================
+
+Serverless architectures (AWS Lambda, Google Cloud Functions) scale instances dynamically from zero based on request arrivals. Cold starts occur when a new container runtime and runtime dependencies must be initialized. Provisioned concurrency, snapshot-based VM restoration (Firecracker, SnapStart), and lightweight runtimes mitigate cold start overhead.

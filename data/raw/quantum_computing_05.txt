@@ -1,0 +1,6 @@
+TITLE: Superconducting Transmon Qubits and Josephson Junctions
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_05
+============================================================
+
+Superconducting qubits utilize Josephson junctions—two superconductors separated by an ultra-thin insulating barrier. The Josephson junction introduces non-linear inductance, creating an anharmonic oscillator that isolates the lowest two energy levels. Transmon qubits add large shunting capacitance to suppress sensitivity to charge noise, extending coherence times T1 and T2.

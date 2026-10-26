@@ -1,0 +1,6 @@
+TITLE: Quantum Volume and Algorithmic Qubit Metrics
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_19
+============================================================
+
+Raw physical qubit count fails to reflect actual compute power due to gate error rates and limited connectivity. Quantum Volume (QV) is a holistic metric measuring the depth and width of square quantum circuits a processor can execute successfully. Algorithmic Qubits (#AQ) evaluates error-corrected execution of practical quantum algorithmic benchmark circuits.

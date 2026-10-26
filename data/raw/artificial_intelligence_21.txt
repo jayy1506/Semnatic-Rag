@@ -1,0 +1,6 @@
+TITLE: Safety Alignment and Guardrails: Llama Guard and NeMo
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_21
+============================================================
+
+Guardrail systems protect LLM endpoints from prompt injections, jailbreaks, and toxic output generation. Llama Guard employs a fine-tuned classifier to label user prompts and assistant responses against safety taxonomies. Programmable guardrails intercept conversations in real-time, enforcing enterprise compliance and data privacy.

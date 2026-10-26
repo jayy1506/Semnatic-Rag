@@ -1,0 +1,6 @@
+TITLE: Database Sharding, Two-Phase Commit, and Saga Pattern
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_07
+============================================================
+
+Database sharding horizontally partitions massive datasets across autonomous database instances. Cross-shard transactions historically used Two-Phase Commit (2PC), which is vulnerable to coordinator failure blocking. Modern distributed systems replace 2PC with the Saga pattern, executing a sequence of local transactions with compensating rollbacks.

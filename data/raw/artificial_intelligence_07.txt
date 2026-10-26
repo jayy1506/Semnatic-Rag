@@ -1,0 +1,6 @@
+TITLE: Mixture of Experts (MoE) Routing and Sparsity
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_07
+============================================================
+
+Mixture of Experts replaces monolithic feed-forward layers with multiple specialized expert sub-networks. A gating network computes a softmax distribution over experts, selecting the top-k experts for each token. MoE architectures like Mixtral 8x7B achieve total capacity equal to 47B parameters while only activating 13B per token, dramatically reducing inference latency while maintaining rich pre-trained knowledge.

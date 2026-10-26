@@ -1,0 +1,6 @@
+TITLE: Lithium Iron Phosphate (LFP) Cathode Degradation and SEI Layer Growth
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_17
+============================================================
+
+Lithium Iron Phosphate (LiFePO4) cathodes feature an olivine crystalline structure offering high thermal stability and cycle life (>4,000 cycles). Capacity fade over years is primarily driven by parasitic electrolyte oxidation and continuous Solid Electrolyte Interphase (SEI) growth on the graphite anode, which irreversibly consumes active lithium inventory.

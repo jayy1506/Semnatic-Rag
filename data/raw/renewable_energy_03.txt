@@ -1,0 +1,6 @@
+TITLE: Green Hydrogen Production via PEM and Alkaline Water Electrolysis
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_03
+============================================================
+
+Electrolyzers split water into hydrogen and oxygen using renewable electricity: 2 H2O -> 2 H2 + O2. Proton Exchange Membrane (PEM) electrolyzers utilize acidic solid polymer electrolytes with platinum and iridium catalysts, operating at high current densities with fast dynamic response ideal for intermittent solar and wind inputs. Alkaline electrolyzers utilize nickel-based catalysts in KOH solutions, offering lower capital costs.

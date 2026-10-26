@@ -1,0 +1,6 @@
+TITLE: Sodium-Ion Battery Chemistries and Prussian Blue Analogues
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_09
+============================================================
+
+Sodium-ion batteries offer an abundant, low-cost alternative to lithium-ion without reliance on nickel, cobalt, or lithium supply chains. Cathode materials include layered transition metal oxides and Prussian Blue analogues with open interstitial frameworks. Hard carbon functions as the anode material. Sodium-ion cells can be safely discharged to zero volts for transport without copper current collector dissolution.

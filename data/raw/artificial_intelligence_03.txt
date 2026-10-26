@@ -1,0 +1,6 @@
+TITLE: Quantization Strategies for Large Language Models: GPTQ and AWQ
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_03
+============================================================
+
+Post-training quantization (PTQ) allows multi-billion parameter models to run on consumer hardware. GPTQ applies approximate second-order error minimization using the Hessian matrix to quantize weights to 4 bits. Activation-aware Weight Quantization (AWQ) protects salient weights by observing activation magnitudes, preventing degradation in zero-shot perplexity. Both techniques yield significant speedups with minimal perplexity loss.

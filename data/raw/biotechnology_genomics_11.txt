@@ -1,0 +1,6 @@
+TITLE: Metagenomics and Human Microbiome Sequencing
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_11
+============================================================
+
+Metagenomics sequences genetic material recovered directly from environmental or biological samples. 16S ribosomal RNA amplicon sequencing identifies bacterial taxonomy and phylogenetic diversity. Shotgun metagenomics sequences all genomic DNA in a microbial community, profiling functional metabolic pathways and antibiotic resistance genes.

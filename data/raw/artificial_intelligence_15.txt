@@ -1,0 +1,6 @@
+TITLE: Model Evaluation: MMLU, GSM8K, and HumanEval Benchmarks
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_15
+============================================================
+
+Standardized evaluation benchmarks quantify foundational model capabilities across domains. MMLU tests multi-discipline academic knowledge across 57 subjects. GSM8K evaluates multi-step grade-school mathematical reasoning. HumanEval benchmarks functional correctness of generated Python code through unit tests and pass@k statistics.

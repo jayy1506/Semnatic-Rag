@@ -1,0 +1,6 @@
+TITLE: RNA Interference (RNAi): siRNA and miRNA Therapeutic Silencing
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_15
+============================================================
+
+RNA interference is a post-transcriptional gene silencing mechanism mediated by short double-stranded RNA molecules. Dicer endonucleases process precursor hairpins into 21-23 nucleotide small interfering RNAs (siRNAs). The RNA-Induced Silencing Complex (RISC) unwinds siRNA and cleaves complementary mRNA transcripts, halting pathological protein expression.

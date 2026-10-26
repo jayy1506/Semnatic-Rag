@@ -1,0 +1,6 @@
+TITLE: Self-Supervised Representation Learning with Masked Autoencoders
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_23
+============================================================
+
+Masked Autoencoders (MAE) learn robust visual and textual representations by masking high proportions of input tokens (up to 75%). An asymmetric encoder-decoder reconstructs missing elements. This forces the network to learn holistic structural semantic relationships rather than memorizing surface textures.

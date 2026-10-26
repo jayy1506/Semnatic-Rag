@@ -1,0 +1,6 @@
+TITLE: CRISPR-Cas9 Gene Editing Mechanism and Prime Editing
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_01
+============================================================
+
+CRISPR-Cas9 acts as an RNA-guided endonuclease derived from bacterial adaptive immune systems. A single guide RNA (sgRNA) matches a 20-nucleotide target sequence adjacent to a Protospacer Adjacent Motif (PAM, 5'-NGG-3'). Cas9 creates a double-strand break (DSB) repaired by Non-Homologous End Joining (NHEJ) or Homology-Directed Repair (HDR). Prime Editing avoids DSBs by using a reverse transcriptase fused to Cas9 nickase to write edit sequences directly.

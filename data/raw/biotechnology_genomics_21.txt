@@ -1,0 +1,6 @@
+TITLE: Aptamers: Chemical Antibodies from Systematic Evolution (SELEX)
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_21
+============================================================
+
+Aptamers are single-stranded oligonucleotides (DNA or RNA) engineered to bind specific molecular targets with high affinity and specificity. The SELEX process (Systematic Evolution of Ligands by Exponential Enrichment) subjects random combinatorial libraries (10^15 sequences) to iterative cycles of binding, partition, and PCR amplification, yielding stable synthetic molecular recognition elements.

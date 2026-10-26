@@ -1,0 +1,6 @@
+TITLE: Grid-Scale Thermal Energy Storage and Molten Salt Systems
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_05
+============================================================
+
+Concentrated Solar Power (CSP) facilities integrate thermal energy storage using binary molten salts (60% NaNO3, 40% KNO3). The molten salt is heated to 565 degrees Celsius in a hot storage tank and circulated through heat exchangers to generate high-pressure steam for turbines. This provides dispatchable baseload renewable generation during nighttime and overcast periods.

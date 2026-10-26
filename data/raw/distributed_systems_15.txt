@@ -1,0 +1,6 @@
+TITLE: API Gateway Patterns and Rate Limiting with Token Buckets
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_15
+============================================================
+
+API Gateways serve as reverse proxies providing unified authentication, SSL termination, and routing. Rate limiting prevents abuse and denial-of-service. The Token Bucket algorithm adds tokens at a constant refill rate up to maximum burst capacity, allowing short bursts while capping sustained throughput.

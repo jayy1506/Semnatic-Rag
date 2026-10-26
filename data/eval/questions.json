@@ -1,0 +1,332 @@
+[
+  {
+    "question": "What is the mathematical formulation of self-attention in Transformers?",
+    "ground_truth_doc": "artificial_intelligence_01",
+    "ground_truth_answer": "Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k)) * V",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "How does FlashAttention-2 optimize attention computation on GPUs?",
+    "ground_truth_doc": "artificial_intelligence_01",
+    "ground_truth_answer": "Exploits SRAM tiling and GPU memory hierarchy to reduce memory bandwidth bottlenecks.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "What are the key evaluation metrics for Retrieval-Augmented Generation?",
+    "ground_truth_doc": "artificial_intelligence_02",
+    "ground_truth_answer": "Context relevance, groundedness, answer faithfulness, and latency.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "What is the difference between GPTQ and AWQ quantization?",
+    "ground_truth_doc": "artificial_intelligence_03",
+    "ground_truth_answer": "GPTQ applies approximate second-order error minimization; AWQ protects salient weights based on activation magnitudes.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "How does HNSW algorithm achieve approximate nearest neighbor search?",
+    "ground_truth_doc": "artificial_intelligence_04",
+    "ground_truth_answer": "HNSW builds multi-layer graphs offering logarithmic search time O(log N).",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "How does Direct Preference Optimization simplify RLHF?",
+    "ground_truth_doc": "artificial_intelligence_05",
+    "ground_truth_answer": "DPO derives an implicit reward directly from policy loss without a separate reward model.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "How do Latent Diffusion Models compress pixel space?",
+    "ground_truth_doc": "artificial_intelligence_06",
+    "ground_truth_answer": "Compresses pixel space into a perceptual latent space using a vector-quantized autoencoder (VAE).",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "What is the parameter efficiency advantage of Mixture of Experts like Mixtral 8x7B?",
+    "ground_truth_doc": "artificial_intelligence_07",
+    "ground_truth_answer": "Total capacity of 47B parameters while only activating 13B per token.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "How does speculative decoding achieve speedup during autoregressive generation?",
+    "ground_truth_doc": "artificial_intelligence_08",
+    "ground_truth_answer": "Uses a draft model to speculate K tokens verified by target model in one parallel pass.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "Why is hybrid search combining BM25 and dense embeddings beneficial?",
+    "ground_truth_doc": "artificial_intelligence_09",
+    "ground_truth_answer": "Combines exact keyword precision on jargon with semantic nuance and synonyms.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "What quantization format does QLoRA introduce?",
+    "ground_truth_doc": "artificial_intelligence_10",
+    "ground_truth_answer": "4-bit NormalFloat (NF4) quantization and double quantization.",
+    "domain": "artificial_intelligence"
+  },
+  {
+    "question": "How does Raft achieve consensus and leader election?",
+    "ground_truth_doc": "distributed_systems_01",
+    "ground_truth_answer": "Elected leader replicates log entries to follower nodes with randomized heartbeat elections.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "What tradeoffs does the PACELC theorem describe?",
+    "ground_truth_doc": "distributed_systems_02",
+    "ground_truth_answer": "If Partition (P) trade Availability (A) and Consistency (C); Else trade Latency (L) and Consistency (C).",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "How is message ordering guaranteed in Apache Kafka?",
+    "ground_truth_doc": "distributed_systems_03",
+    "ground_truth_answer": "Ordering is guaranteed strictly within a single partition, keyed by partition hashing.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "How does consistent hashing minimize key movement during node changes?",
+    "ground_truth_doc": "distributed_systems_04",
+    "ground_truth_answer": "Only K/N keys need remapping on average using a circular hash ring modulo 2^32.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "What role does etcd play in Kubernetes control plane?",
+    "ground_truth_doc": "distributed_systems_05",
+    "ground_truth_answer": "Provides durable, strongly consistent key-value storage for cluster state.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "How does Redis Cluster shard data across master-replica nodes?",
+    "ground_truth_doc": "distributed_systems_06",
+    "ground_truth_answer": "Shards data across 16,384 hash slots distributed among master-replica nodes.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "Why does the Saga pattern replace Two-Phase Commit in microservices?",
+    "ground_truth_doc": "distributed_systems_07",
+    "ground_truth_answer": "Executes local transactions with compensating rollbacks without coordinator blocking.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "What headers does OpenTelemetry use for W3C TraceContext propagation?",
+    "ground_truth_doc": "distributed_systems_08",
+    "ground_truth_answer": "traceparent and tracestate headers.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "What multiplexing advantages does gRPC offer over HTTP/1.1?",
+    "ground_truth_doc": "distributed_systems_09",
+    "ground_truth_answer": "Binary framing, HPACK header compression, and bidirectional stream multiplexing on HTTP/2.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "How does Google Spanner TrueTime guarantee external consistency?",
+    "ground_truth_doc": "distributed_systems_13",
+    "ground_truth_answer": "Waits out clock uncertainty epsilon using atomic clocks and GPS receivers.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "How do Conflict-Free Replicated Data Types (CRDTs) achieve eventual consistency?",
+    "ground_truth_doc": "distributed_systems_14",
+    "ground_truth_answer": "Merge functions are monotonic, commutative, and idempotent semilattices.",
+    "domain": "distributed_systems"
+  },
+  {
+    "question": "What is the state equation of a qubit in superposition?",
+    "ground_truth_doc": "quantum_computing_01",
+    "ground_truth_answer": "|psi> = alpha|0> + beta|1>, where |alpha|^2 + |beta|^2 = 1.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What inequality is violated by quantum entanglement in Bell states?",
+    "ground_truth_doc": "quantum_computing_02",
+    "ground_truth_answer": "Bell's inequality / CHSH inequality (> 2).",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What algorithm enables polynomial time integer factorization on quantum computers?",
+    "ground_truth_doc": "quantum_computing_03",
+    "ground_truth_answer": "Shor's algorithm using the Quantum Fourier Transform.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What is the computational complexity of Grover's search algorithm?",
+    "ground_truth_doc": "quantum_computing_04",
+    "ground_truth_answer": "O(sqrt(N)) evaluations compared to classical O(N).",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "How do Josephson junctions function in superconducting transmon qubits?",
+    "ground_truth_doc": "quantum_computing_05",
+    "ground_truth_answer": "Introduce non-linear inductance creating an anharmonic oscillator isolating two levels.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What mechanism mediates two-qubit entanglement in trapped-ion quantum computers?",
+    "ground_truth_doc": "quantum_computing_06",
+    "ground_truth_answer": "Collective vibrational modes (phonons) in the ion crystal via M\u00f8lmer-S\u00f8rensen gates.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "How does the surface code perform quantum error correction?",
+    "ground_truth_doc": "quantum_computing_07",
+    "ground_truth_answer": "Arranges data and ancilla qubits on a 2D square lattice with syndrome measurements.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What is the purpose of the Variational Quantum Eigensolver (VQE)?",
+    "ground_truth_doc": "quantum_computing_08",
+    "ground_truth_answer": "Locates the ground-state energy of chemical molecules like LiH and H2O.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What particles are braided in topological quantum computers?",
+    "ground_truth_doc": "quantum_computing_10",
+    "ground_truth_answer": "Non-Abelian anyons / Majorana zero modes.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What post-quantum cryptography standards were selected by NIST?",
+    "ground_truth_doc": "quantum_computing_18",
+    "ground_truth_answer": "CRYSTALS-Kyber for key encapsulation and CRYSTALS-Dilithium for signatures.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What does Quantum Volume (QV) measure in quantum processors?",
+    "ground_truth_doc": "quantum_computing_19",
+    "ground_truth_answer": "The depth and width of square circuits a processor can execute successfully.",
+    "domain": "quantum_computing"
+  },
+  {
+    "question": "What sequence motif is required adjacent to target DNA for Cas9 cleavage?",
+    "ground_truth_doc": "biotechnology_genomics_01",
+    "ground_truth_answer": "Protospacer Adjacent Motif (PAM, 5'-NGG-3').",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "Why is N1-methylpseudouridine incorporated into mRNA vaccines?",
+    "ground_truth_doc": "biotechnology_genomics_02",
+    "ground_truth_answer": "Suppresses innate immune detection by Toll-like receptors (TLR7 and TLR8) while boosting translation.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "What neural network modules did AlphaFold2 introduce for protein folding?",
+    "ground_truth_doc": "biotechnology_genomics_03",
+    "ground_truth_answer": "Evoformer modules and invariant point attention (IPA).",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "How does sequencing-by-synthesis determine DNA sequence in Illumina platforms?",
+    "ground_truth_doc": "biotechnology_genomics_04",
+    "ground_truth_answer": "Reversible terminator fluorescent nucleotides incorporated one base at a time on flow cells.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "How do single-cell RNA sequencing droplets isolate cells?",
+    "ground_truth_doc": "biotechnology_genomics_05",
+    "ground_truth_answer": "Microgel beads carrying cell barcodes and Unique Molecular Identifiers (UMIs) in oil droplets.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "What molecular components form a Chimeric Antigen Receptor (CAR)?",
+    "ground_truth_doc": "biotechnology_genomics_06",
+    "ground_truth_answer": "Extracellular scFv fused with intracellular CD3zeta and costimulatory domains (4-1BB or CD28).",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "How do DNA methylation and histone acetylation regulate gene transcription?",
+    "ground_truth_doc": "biotechnology_genomics_07",
+    "ground_truth_answer": "Methylation represses transcription; acetylation opens chromatin into active euchromatin.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "How do Base Editors modify nucleotides without double-strand DNA breaks?",
+    "ground_truth_doc": "biotechnology_genomics_09",
+    "ground_truth_answer": "Cytidine deaminase converts C-G to T-A; engineered TadA converts A-T to G-C.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "What are the advantages of long-read sequencing technologies like PacBio and Nanopore?",
+    "ground_truth_doc": "biotechnology_genomics_13",
+    "ground_truth_answer": "Resolves repetitive genomic regions, centromeres, and complex structural variants.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "What role does Dicer endonuclease play in RNA interference (RNAi)?",
+    "ground_truth_doc": "biotechnology_genomics_15",
+    "ground_truth_answer": "Processes precursor hairpins into 21-23 nucleotide small interfering RNAs (siRNAs).",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "What are the four Yamanaka transcription factors used to generate iPSCs?",
+    "ground_truth_doc": "biotechnology_genomics_22",
+    "ground_truth_answer": "Oct3/4, Sox2, Klf4, and c-Myc.",
+    "domain": "biotechnology_genomics"
+  },
+  {
+    "question": "What crystal structure do Perovskite solar cells utilize?",
+    "ground_truth_doc": "renewable_energy_01",
+    "ground_truth_answer": "ABX3 crystal structure (e.g. methylammonium lead iodide, CH3NH3PbI3).",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "Why do solid-state lithium batteries eliminate thermal runaway risks?",
+    "ground_truth_doc": "renewable_energy_02",
+    "ground_truth_answer": "Replace flammable liquid electrolytes with solid ion conductors like ceramic LLZO or polymers.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "What are the advantages of PEM water electrolyzers for green hydrogen?",
+    "ground_truth_doc": "renewable_energy_03",
+    "ground_truth_answer": "High current densities and fast dynamic response suited to intermittent wind and solar.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "How does Direct Air Capture release and sequester concentrated CO2?",
+    "ground_truth_doc": "renewable_energy_04",
+    "ground_truth_answer": "Temperature-vacuum swing desorption at 80-100 C followed by basaltic mineral carbonation.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "What molten salt mixture is used for thermal storage in Concentrated Solar Power?",
+    "ground_truth_doc": "renewable_energy_05",
+    "ground_truth_answer": "Binary molten salts composed of 60% NaNO3 and 40% KNO3 heated to 565 degrees Celsius.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "What is the difference between Tokamaks and Stellarators in nuclear fusion?",
+    "ground_truth_doc": "renewable_energy_06",
+    "ground_truth_answer": "Tokamaks induce plasma currents; Stellarators use modular 3D coils for disruption-free steady-state.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "Why are power and energy capacity decoupled in Vanadium redox flow batteries?",
+    "ground_truth_doc": "renewable_energy_07",
+    "ground_truth_answer": "Energy is stored in external liquid electrolyte tanks while power depends on cell stack size.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "Why are sodium-ion batteries advantageous for grid storage over lithium?",
+    "ground_truth_doc": "renewable_energy_09",
+    "ground_truth_answer": "Abundant low-cost materials without nickel/cobalt and zero-volt discharge capability.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "How does biochar achieve durable carbon dioxide removal?",
+    "ground_truth_doc": "renewable_energy_12",
+    "ground_truth_answer": "Pyrolysis creates a recalcitrant carbon matrix resistant to decomposition for centuries.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "Why is High-Voltage Direct Current (HVDC) preferred over long distances?",
+    "ground_truth_doc": "renewable_energy_19",
+    "ground_truth_answer": "Significantly lower capacitive transmission losses than AC over distances >600 km.",
+    "domain": "renewable_energy"
+  },
+  {
+    "question": "How do iron-air batteries achieve low capital cost for multi-day grid storage?",
+    "ground_truth_doc": "renewable_energy_23",
+    "ground_truth_answer": "Reversible oxidation of metallic iron with water and ambient oxygen (<$20/kWh).",
+    "domain": "renewable_energy"
+  }
+]

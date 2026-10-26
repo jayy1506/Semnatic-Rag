@@ -1,0 +1,6 @@
+TITLE: Vanadium Redox Flow Batteries for Long-Duration Storage
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_07
+============================================================
+
+Redox flow batteries store chemical energy in external liquid electrolyte tanks rather than internal electrodes. Vanadium redox systems exploit vanadium's four oxidation states (V2+/V3+ in the negative half-cell, V4+/V5+ in the positive half-cell), eliminating cross-contamination degradation through the ion exchange membrane. Power rating (kW, cell stack size) and energy capacity (kWh, tank volume) are decoupled, ideal for 8-24 hour grid storage.

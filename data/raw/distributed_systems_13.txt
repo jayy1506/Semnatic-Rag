@@ -1,0 +1,6 @@
+TITLE: Google Spanner: TrueTime and External Consistency
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_13
+============================================================
+
+Google Spanner provides globally distributed transactions with external consistency (strict serializability). TrueTime API exposes bounded time uncertainty [earliest, latest] using atomic clocks and GPS receivers in every datacenter. Spanner waits out the clock uncertainty epsilon before committing transactions, ensuring global commit timestamp order.

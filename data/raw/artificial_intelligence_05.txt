@@ -1,0 +1,6 @@
+TITLE: Reinforcement Learning from Human Feedback (RLHF)
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_05
+============================================================
+
+RLHF aligns foundation models with human intentions, safety guidelines, and preference distributions. The pipeline involves training a reward model on paired comparisons, followed by Proximal Policy Optimization (PPO). Direct Preference Optimization (DPO) simplifies this by deriving an implicit reward directly from the policy loss, eliminating the need to maintain an independent reward model in memory during reinforcement training.

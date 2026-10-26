@@ -1,0 +1,6 @@
+TITLE: Dense vs Sparse Embeddings: BM25 and Splade Hybrid Search
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_09
+============================================================
+
+Sparse models such as BM25 and SPLADE match exact keywords and lexical tokens with high precision on jargon. Dense embeddings like all-MiniLM-L6-v2 capture semantic nuances, paraphrasing, and contextual synonyms. Hybrid search integrates reciprocal rank fusion (RRF) to combine sparse inverted index ranks with dense vector scores, yielding superior retrieval robustness across heterogeneous text distributions.

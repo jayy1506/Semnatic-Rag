@@ -1,0 +1,6 @@
+TITLE: Contextual Compression and Chunk Deduplication in RAG
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_17
+============================================================
+
+Retrieved passages often contain redundant or irrelevant filler sentences that waste LLM context tokens. Contextual compression uses lightweight language models to extract only the sentences answering the specific query. MinHash and SimHash algorithms eliminate near-duplicate documents before indexing, reducing storage and inference costs.

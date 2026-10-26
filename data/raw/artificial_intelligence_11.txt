@@ -1,0 +1,6 @@
+TITLE: Long Context Window Scaling via RoPE and YaRN
+TOPIC: Artificial Intelligence
+DOC_ID: artificial_intelligence_11
+============================================================
+
+Rotary Position Embedding (RoPE) encodes relative token positions via complex orthogonal rotation matrices. When extending context windows from 4k to 128k tokens, YaRN (Yet another RoPE extensioN) applies temperature-scaled frequency interpolation to preserve both high-frequency localized attention and low-frequency global trends, preventing catastrophic attention degradation on out-of-distribution sequence lengths.

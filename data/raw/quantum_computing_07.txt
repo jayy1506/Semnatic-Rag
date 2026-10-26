@@ -1,0 +1,6 @@
+TITLE: Quantum Error Correction and the Surface Code
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_07
+============================================================
+
+Fault-tolerant quantum computing requires quantum error correction (QEC) because qubits suffer from continuous phase and bit-flip errors. The surface code arranges physical data and ancilla qubits on a 2D square lattice with local nearest-neighbor interactions. Syndrome measurements detect errors without collapsing the logical quantum information, with a fault-tolerant threshold around 1% error rate.

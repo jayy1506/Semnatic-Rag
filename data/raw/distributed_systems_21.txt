@@ -1,0 +1,6 @@
+TITLE: Observability: Metrics, Logs, and Traces (The Three Pillars)
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_21
+============================================================
+
+Production reliability relies on three observability pillars: aggregate metrics (time-series counters and gauges in Prometheus), structured logs (JSON-formatted event context indexed in Elasticsearch), and distributed traces (request spans). Correlating trace IDs across log lines and metric anomalies enables rapid root-cause diagnosis.

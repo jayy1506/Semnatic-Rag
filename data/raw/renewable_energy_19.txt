@@ -1,0 +1,6 @@
+TITLE: High-Voltage Direct Current (HVDC) Transmission Lines
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_19
+============================================================
+
+HVDC transmission transmits gigawatts of electrical power over long distances (>600 km) with significantly lower capacitive losses than AC lines. Voltage Source Converters (VSC) using Insulated Gate Bipolar Transistors (IGBTs) convert AC to DC and back. HVDC interconnections connect remote offshore wind farms and balance asynchronous national electricity grids.

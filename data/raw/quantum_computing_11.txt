@@ -1,0 +1,6 @@
+TITLE: Quantum Key Distribution (QKD) and BB84 Protocol
+TOPIC: Quantum Computing
+DOC_ID: quantum_computing_11
+============================================================
+
+The BB84 protocol enables provably secure symmetric key exchange guaranteed by the laws of quantum mechanics. Alice transmits polarized single photons in mutually unbiased bases (rectilinear and diagonal). Any eavesdropping attempt by Eve inevitably introduces quantum bit error rate (QBER) perturbations due to the No-Cloning Theorem, exposing interception.

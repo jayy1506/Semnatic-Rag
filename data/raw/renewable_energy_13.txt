@@ -1,0 +1,6 @@
+TITLE: Pumped Storage Hydropower (PSH) and Closed-Loop Systems
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_13
+============================================================
+
+Pumped Storage Hydropower represents over 90% of global operational grid energy storage capacity. During off-peak low-cost electricity periods, water is pumped from a lower reservoir to an upper reservoir. During peak electricity demand, released water drives reversible Francis pump-turbines, delivering rapid grid frequency regulation and black-start capability.

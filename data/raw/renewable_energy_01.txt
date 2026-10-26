@@ -1,0 +1,6 @@
+TITLE: Perovskite Solar Cells: Crystal Structure and Tandem Efficiency
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_01
+============================================================
+
+Perovskite solar cells utilize materials adopting the ABX3 crystal structure (e.g., methylammonium lead iodide, CH3NH3PbI3). They demonstrate exceptional optoelectronic properties: direct bandgap, high absorption coefficient, and long carrier diffusion lengths. Silicon-perovskite tandem architectures overcome the single-junction Shockley-Queisser theoretical limit (~33%), exceeding 33% power conversion efficiency.

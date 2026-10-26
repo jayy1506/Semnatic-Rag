@@ -1,0 +1,6 @@
+TITLE: Event-Driven Microservices with Apache Kafka Log Partitioning
+TOPIC: Distributed Systems
+DOC_ID: distributed_systems_03
+============================================================
+
+Apache Kafka is an append-only distributed commit log. Topics are partitioned across cluster brokers to achieve horizontal scale. Message ordering is guaranteed strictly within a single partition, keyed by partition hashing. Consumer groups coordinate partition offsets, enabling parallel stream processing and decoupling producers from consumer latencies.

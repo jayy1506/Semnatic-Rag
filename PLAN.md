@@ -1,0 +1,22 @@
+# Execution Plan: Semantic Document Search & AI Question Answering System
+
+- [x] **Task 1: Repository Scaffolding & Setup**
+  - *Done when*: `src/`, `data/raw`, `data/eval`, `data/index`, `tests/`, `scripts/` directories exist, `requirements.txt`, `.env.example`, `.gitignore`, `README.md` are created, and a dry-run check confirms clean package imports.
+- [x] **Task 2: Dataset Generation & Build Script**
+  - *Done when*: `scripts/build_dataset.py` runs end-to-end generating 100+ documents (spanning 5+ diverse domains in both TXT and generated PDF format) into `data/raw/` with zero manual intervention.
+- [x] **Task 3: SQLite Database Layer**
+  - *Done when*: `src/db.py` implements parameterized SQLite schema (`documents`, `chunks`, `queries`), unit test verifies document insertion, chunk indexing, query logging, and statistics retrieval.
+- [x] **Task 4: Document Parser, Chunking & FAISS Vector Store Ingestion**
+  - *Done when*: `src/parser.py`, `src/chunker.py`, and `src/indexer.py` parse PDF/TXT/MD, chunk with configurable size/overlap, embed with `all-MiniLM-L6-v2`, persist/load FAISS index and SQLite records; `scripts/ingest.py` runs successfully.
+- [x] **Task 5: Cosine Similarity Retrieval Engine**
+  - *Done when*: `src/retriever.py` normalizes vectors, executes inner product search (exact cosine similarity), maps FAISS IDs to SQLite chunk/doc metadata, and returns top-k results with calibrated relevance scores and source metadata.
+- [x] **Task 6: Pluggable RAG Pipeline & Prompt Builder**
+  - *Done when*: `src/rag.py` formats strict context-grounded prompts with numbered citations, supports Gemini, OpenAI, Anthropic via API keys, and includes an intelligent offline extractive/synthesizer fallback when no API key is provided; refuses ungrounded questions.
+- [x] **Task 7: Streamlit Web Application Interface**
+  - *Done when*: `app.py` runs with polished styling, sidebar file upload (PDF/TXT), Search tab with keyword/semantic highlights & score badges, Ask tab with streamed/grounded answers & citations, index metrics, and query history table.
+- [x] **Task 8: Benchmark Evaluation Suite**
+  - *Done when*: `scripts/evaluate.py` generates 50+ question-answer-ground-truth pairs into `data/eval/questions.json`, evaluates Recall@1, Recall@3, Recall@5, MRR, avg & p95 latency across chunk sizes 300, 500, 800, and outputs `EVAL_RESULTS.md`.
+- [x] **Task 9: Comprehensive Test Suite**
+  - *Done when*: `pytest` runs across chunking, parser, DB operations, FAISS indexer, retrieval ranking, and RAG prompt grounding, with 100% test pass rate.
+- [x] **Task 10: Final Documentation & Acceptance Validation**
+  - *Done when*: `README.md` is updated with complete architecture (mermaid), setup, real evaluation tables, CLI usage; full acceptance checklist passes with zero errors and no leaked secrets.

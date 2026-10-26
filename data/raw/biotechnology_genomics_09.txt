@@ -1,0 +1,6 @@
+TITLE: Base Editing: Transition Mutations Without Double-Stranded DNA Breaks
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_09
+============================================================
+
+Base editors engineer single nucleotide transitions without inducing double-strand DNA breaks. Cytosine Base Editors (CBEs) use cytidine deaminase to convert C-G to T-A base pairs. Adenine Base Editors (ABEs) use engineered tRNA adenosine deaminase (TadA) to convert A-T to G-C base pairs, enabling precise correction of pathogenic point mutations with minimal insertions or deletions (indels).

@@ -1,0 +1,6 @@
+TITLE: Iron-Air Batteries for Multi-Day Grid Energy Storage
+TOPIC: Renewable Energy
+DOC_ID: renewable_energy_23
+============================================================
+
+Iron-air batteries utilize the reversible oxidation of metallic iron: 4 Fe + 3 O2 <-> 2 Fe2O3 (rusting). Using earth-abundant iron, water, and ambient oxygen, iron-air systems achieve capital costs under $20/kWh. While round-trip efficiency is lower (~50%), their ultra-low cost makes them optimal for multi-day 100-hour grid backup during renewable lulls.

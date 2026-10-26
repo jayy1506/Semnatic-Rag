@@ -1,0 +1,6 @@
+TITLE: Metabolic Engineering for Microbial Biomanufacturing
+TOPIC: Biotechnology Genomics
+DOC_ID: biotechnology_genomics_17
+============================================================
+
+Metabolic engineering rewires biochemical pathways in microbial hosts (E. coli, Saccharomyces cerevisiae) to synthesize industrial chemicals, biofuels, and active pharmaceutical ingredients. Techniques like flux balance analysis (FBA) optimize metabolic flux toward target molecules while knocking out competing pathways.
