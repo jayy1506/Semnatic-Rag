@@ -7,7 +7,11 @@ import re
 import tempfile
 import time
 from pathlib import Path
+from dotenv import load_dotenv
 import streamlit as st
+
+# Ensure .env is loaded dynamically
+load_dotenv(override=True)
 
 from src.config import config
 from src.db import db
@@ -32,12 +36,10 @@ html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
 }
 
-/* Background gradient styling */
 .stApp {
     background: radial-gradient(circle at 10% 20%, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 1));
 }
 
-/* Header card */
 .header-container {
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -63,7 +65,6 @@ html, body, [class*="css"] {
     margin-top: 6px;
 }
 
-/* Result cards */
 .search-card {
     background: rgba(30, 41, 59, 0.45);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -118,14 +119,15 @@ html, body, [class*="css"] {
 }
 
 .answer-box {
-    background: rgba(15, 23, 42, 0.7);
+    background: rgba(15, 23, 42, 0.85);
     border-left: 4px solid #38bdf8;
     border-radius: 8px;
-    padding: 20px;
+    padding: 24px;
     margin: 16px 0;
     color: #f8fafc;
     font-size: 1.05rem;
     line-height: 1.7;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 </style>
 """
@@ -160,9 +162,9 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("#### 📂 Upload Document")
     uploaded_file = st.file_uploader(
-        "Upload PDF or TXT to Index",
+        "Upload PDF, TXT, or MD to Index",
         type=["pdf", "txt", "md"],
-        help="Upload files to immediately parse, chunk, embed, and index into FAISS.",
+        help="Upload files to parse, chunk, embed, and index into FAISS and SQLite.",
     )
 
     if uploaded_file is not None:
@@ -174,12 +176,12 @@ with st.sidebar:
 
             try:
                 with st.spinner(f"Ingesting '{uploaded_file.name}'..."):
-                    # Save permanently in data/raw for persistence
                     dest_path = config.raw_docs_dir / uploaded_file.name
                     dest_path.write_bytes(uploaded_file.getbuffer())
 
                     added = indexer.add_document(dest_path)
-                    st.success(f"Successfully indexed '{uploaded_file.name}' ({added} chunks)!")
+                    st.session_state["last_uploaded_doc"] = uploaded_file.name
+                    st.success(f"Indexed '{uploaded_file.name}' ({added} chunks)!")
                     time.sleep(1)
                     st.rerun()
             except Exception as e:
@@ -190,41 +192,45 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("#### ⚙️ Retrieval Hyperparameters")
-    top_k_val = st.slider("Top-K Candidates", min_value=1, max_value=10, value=config.top_k)
+    top_k_val = st.slider("Top-K Passages", min_value=1, max_value=10, value=5)
     score_thresh_val = st.slider(
         "Min Similarity Threshold",
         min_value=0.0,
         max_value=1.0,
-        value=config.score_threshold,
+        value=0.20,
         step=0.05,
     )
 
     st.markdown("---")
-    st.markdown("#### 🤖 LLM Configuration")
+    st.markdown("#### 🤖 LLM Generation Provider")
+
+    active_gemini_key = os.getenv("GEMINI_API_KEY") or config.gemini_api_key
+    default_engine_idx = 1 if active_gemini_key else 0
+
     provider_choice = st.selectbox(
         "Generation Engine",
         options=["Offline Extractive Fallback", "Google Gemini", "OpenAI", "Anthropic"],
-        index=0,
+        index=default_engine_idx,
     )
 
-    override_api_key = ""
+    provider_code = "offline"
     if provider_choice == "Google Gemini":
-        os.environ["LLM_PROVIDER"] = "gemini"
-        override_api_key = st.text_input("Gemini API Key", type="password", value=config.gemini_api_key)
-        if override_api_key:
-            os.environ["GEMINI_API_KEY"] = override_api_key
+        provider_code = "gemini"
+        override_key = st.text_input("Gemini API Key", type="password", value=active_gemini_key)
+        if override_key:
+            os.environ["GEMINI_API_KEY"] = override_key
     elif provider_choice == "OpenAI":
-        os.environ["LLM_PROVIDER"] = "openai"
-        override_api_key = st.text_input("OpenAI API Key", type="password", value=config.openai_api_key)
-        if override_api_key:
-            os.environ["OPENAI_API_KEY"] = override_api_key
+        provider_code = "openai"
+        override_key = st.text_input("OpenAI API Key", type="password", value=config.openai_api_key)
+        if override_key:
+            os.environ["OPENAI_API_KEY"] = override_key
     elif provider_choice == "Anthropic":
-        os.environ["LLM_PROVIDER"] = "anthropic"
-        override_api_key = st.text_input("Anthropic API Key", type="password", value=config.anthropic_api_key)
-        if override_api_key:
-            os.environ["ANTHROPIC_API_KEY"] = override_api_key
+        provider_code = "anthropic"
+        override_key = st.text_input("Anthropic API Key", type="password", value=config.anthropic_api_key)
+        if override_key:
+            os.environ["ANTHROPIC_API_KEY"] = override_key
     else:
-        os.environ["LLM_PROVIDER"] = "offline"
+        provider_code = "offline"
 
 
 # ==============================================================================
@@ -246,17 +252,41 @@ tab_search, tab_ask, tab_history = st.tabs(
     ["🔍 Semantic Search", "💬 Ask AI (Grounded RAG)", "📊 History & Telemetry"]
 )
 
+# Fetch all available documents for target scoping
+all_docs = db.get_all_documents()
+doc_options = {"🌐 All Documents (Global Knowledge Base)": None}
+for d in all_docs:
+    doc_options[f"📄 {d['title']} ({d['source']})"] = d["id"]
+
+# Default to last uploaded doc if present
+default_doc_idx = 0
+last_uploaded = st.session_state.get("last_uploaded_doc")
+if last_uploaded:
+    for idx, (label, did) in enumerate(doc_options.items()):
+        if last_uploaded in label:
+            default_doc_idx = idx
+            break
+
 
 # ==============================================================================
 # TAB 1: SEMANTIC SEARCH
 # ==============================================================================
 with tab_search:
     st.markdown("#### Find relevant document passages with cosine similarity")
-    search_query = st.text_input(
-        "Enter semantic search query:",
-        placeholder="e.g. How do FlashAttention optimizations accelerate transformer training?",
+
+    s_col1, s_col2 = st.columns([3, 1])
+    search_query = s_col1.text_input(
+        "Enter search query:",
+        placeholder="e.g. How does Adaptive Retrieval Routing optimize cost and accuracy?",
         key="search_input",
     )
+    selected_search_scope = s_col2.selectbox(
+        "Search Scope:",
+        options=list(doc_options.keys()),
+        index=default_doc_idx,
+        key="search_scope_sel",
+    )
+    filter_search_id = doc_options[selected_search_scope]
 
     col_btn, col_info = st.columns([1, 4])
     do_search = col_btn.button("Search", type="primary", key="btn_search")
@@ -267,6 +297,7 @@ with tab_search:
             query=search_query,
             top_k=top_k_val,
             score_threshold=score_thresh_val,
+            filter_doc_id=filter_search_id,
         )
         latency = (time.perf_counter() - t0) * 1000.0
 
@@ -302,25 +333,37 @@ with tab_search:
 with tab_ask:
     st.markdown("#### Ask questions grounded exclusively in the indexed knowledge base")
 
+    a_col1, a_col2 = st.columns([3, 1])
+    ask_scope_label = a_col2.selectbox(
+        "Target Document Scope:",
+        options=list(doc_options.keys()),
+        index=default_doc_idx,
+        key="ask_scope_sel",
+    )
+    filter_ask_id = doc_options[ask_scope_label]
+
     # Quick prompt pills
-    st.caption("Quick sample questions:")
-    qp_cols = st.columns(3)
-    p1 = qp_cols[0].button("What is Raft leader election?", use_container_width=True)
-    p2 = qp_cols[1].button("How does Shor's algorithm factor numbers?", use_container_width=True)
-    p3 = qp_cols[2].button("What are Perovskite tandem solar cells?", use_container_width=True)
+    st.caption("Quick sample prompts:")
+    qp_cols = st.columns(4)
+    p_sum = qp_cols[0].button("📄 Summarize Document", use_container_width=True)
+    p1 = qp_cols[1].button("What is Raft leader election?", use_container_width=True)
+    p2 = qp_cols[2].button("How does Shor's algorithm factor?", use_container_width=True)
+    p3 = qp_cols[3].button("Perovskite solar cell efficiency?", use_container_width=True)
 
     default_prompt = ""
-    if p1:
+    if p_sum:
+        default_prompt = "Summarize the document and provide an in-depth analysis of its objectives, methodology, and key findings."
+    elif p1:
         default_prompt = "What is Raft leader election and how is consensus achieved?"
     elif p2:
         default_prompt = "How does Shor's algorithm factor numbers using quantum computing?"
     elif p3:
         default_prompt = "What are Perovskite tandem solar cells and what is their efficiency?"
 
-    ask_query = st.text_input(
-        "Ask a factual question:",
+    ask_query = a_col1.text_input(
+        "Ask a factual question or request an analysis:",
         value=default_prompt,
-        placeholder="e.g. What is the mechanism of CRISPR-Cas9 RNA-guided editing?",
+        placeholder="e.g. Summarize the article and explain its core problem and proposed solution.",
         key="ask_input",
     )
 
@@ -328,8 +371,13 @@ with tab_ask:
         if not ask_query.strip():
             st.warning("Please enter a question.")
         else:
-            with st.spinner("Retrieving evidence and synthesizing grounded response..."):
-                response = rag_pipeline.ask(query=ask_query, top_k=top_k_val)
+            with st.spinner("Retrieving evidence and synthesizing grounded response with Gemini..."):
+                response = rag_pipeline.ask(
+                    query=ask_query,
+                    top_k=top_k_val,
+                    provider_override=provider_code,
+                    filter_doc_id=filter_ask_id,
+                )
 
             # Grounding status badge
             if response.grounded:
@@ -353,23 +401,23 @@ with tab_ask:
                 unsafe_allow_html=True,
             )
 
-            # Answer Card
+            # Answer Card (Markdown rendered)
             st.markdown(
                 f"""
                 <div class="answer-box">
-                    {response.answer}
-                </div>
                 """,
                 unsafe_allow_html=True,
             )
+            st.markdown(response.answer)
+            st.markdown("</div>", unsafe_allow_html=True)
 
             # Expandable sources
             if response.sources:
                 st.markdown("##### 📚 Cited Evidence Sources")
                 for i, src in enumerate(response.sources, start=1):
-                    with st.expander(f"[{i}] {src.doc_title} — {src.doc_source} (Cosine Score: {src.score:.4f})"):
+                    with st.expander(f"[{i}] {src.doc_title} — {src.doc_source} (Similarity: {src.score:.4f})"):
                         st.write(src.text)
-                        st.caption(f"Doc ID: {src.doc_id} | Chunk Position: {src.position} | FAISS Vector ID: {src.faiss_id}")
+                        st.caption(f"Doc ID: {src.doc_id} | Chunk: {src.position} | FAISS ID: {src.faiss_id}")
 
 
 # ==============================================================================
@@ -382,7 +430,6 @@ with tab_history:
     if not history_items:
         st.info("No queries logged yet. Run a search or question to populate history.")
     else:
-        # Display as styled dataframe / table
         table_data = [
             {
                 "ID": h["id"],

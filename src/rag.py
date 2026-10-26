@@ -33,17 +33,22 @@ class RAGResponse:
 
 
 class PromptBuilder:
-    """Constructs strict context-grounded prompts with numbered citations."""
+    """Constructs strict context-grounded prompts with numbered citations and structured analysis."""
 
     SYSTEM_INSTRUCTIONS = (
-        "You are a factual, strictly grounded AI research assistant. Your task is to answer the user's "
-        "question based EXCLUSIVELY on the numbered context passages provided below.\n"
-        "Rules:\n"
-        "1. Every factual statement or claim MUST cite its source using bracketed numbers like [1], [2].\n"
-        "2. Do NOT extrapolate, speculate, or introduce external knowledge.\n"
-        "3. If the provided context does NOT contain enough information to answer the question with certainty, "
-        f"you MUST respond with exactly: \"{INSUFFICIENT_CONTEXT_MESSAGE}\"\n"
-        "4. Be concise, coherent, and precise."
+        "You are a factual, strictly grounded AI research assistant. Your task is to provide an in-depth, "
+        "well-structured, highly analytical answer to the user's question, grounded strictly in the numbered "
+        "context passages provided below.\n\n"
+        "Guidelines:\n"
+        "1. Every factual statement, claim, or metric MUST cite its source using bracketed numbers like [1], [2].\n"
+        "2. Directly, comprehensively, and thoroughly address what the user is asking.\n"
+        "3. For summary, overview, or explanatory queries (e.g. 'summarize article', 'overview of paper', 'explain findings'):\n"
+        "   - Synthesize the main objectives, methodologies, and findings from the available context into a structured analysis with clear headings and bullet points.\n"
+        "   - Highlight the Document Title/Authors, Problem Statement, Proposed Solution, and Key Results.\n"
+        "   - Do NOT refuse to answer general summary requests when relevant context passages are provided.\n"
+        "4. Only state 'The provided documents do not contain sufficient information to answer this question.' if the context is completely unrelated or empty.\n"
+        "5. Do NOT extrapolate, speculate, or introduce external knowledge outside the provided passages.\n"
+        "6. Use clean, professional markdown formatting with bold headings and organized bullet points."
     )
 
     @classmethod
@@ -62,8 +67,8 @@ class PromptBuilder:
             f"--- BEGIN RETRIEVED CONTEXT ---\n"
             f"{context_str}\n"
             f"--- END RETRIEVED CONTEXT ---\n\n"
-            f"User Question: {query}\n\n"
-            f"Answer (grounded strictly in the numbered passages above):"
+            f"User Question / Instruction: {query}\n\n"
+            f"Detailed Analysis & Answer (grounded strictly in the numbered passages above):"
         )
         return cls.SYSTEM_INSTRUCTIONS, user_prompt
 
@@ -78,57 +83,79 @@ class BaseLLMProvider:
 class OfflineProvider(BaseLLMProvider):
     """High-quality offline extractive synthesizer for local runs with no API keys."""
 
-    def __init__(self, relevance_threshold: float = 0.28) -> None:
+    def __init__(self, relevance_threshold: float = 0.20) -> None:
         self.relevance_threshold = relevance_threshold
 
     def generate_from_sources(self, query: str, sources: List[SearchResult]) -> str:
-        """Synthesize answer directly from ranked sources with numbered citations."""
+        """Synthesize a structured, readable answer from ranked sources with citations."""
         if not sources or sources[0].score < self.relevance_threshold:
             return INSUFFICIENT_CONTEXT_MESSAGE
 
-        # Clean search query keywords
+        clean_q = re.sub(r"[,;:\"]+", " ", query).lower().strip()
+        is_summary = bool(
+            re.search(
+                r"\b(summarize|summary|overview|what is|explain|analyze|article|paper|document)\b",
+                clean_q,
+            )
+        )
+
+        top_src = sources[0]
+        doc_title = top_src.doc_title
+
+        if is_summary:
+            key_points: List[str] = []
+            for i, src in enumerate(sources[:4], start=1):
+                sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", src.text) if len(s.strip()) > 35]
+                informative = [
+                    s for s in sentences
+                    if not re.search(r"(@|Department of|Faculty of|in Proc\.|IEEE|Vol\.)", s)
+                ]
+                if informative:
+                    chosen = informative[0]
+                    key_points.append(f"- **Key Point {i}**: {chosen} [{i}]")
+
+            if not key_points:
+                return INSUFFICIENT_CONTEXT_MESSAGE
+
+            summary_body = "\n".join(key_points)
+            response = (
+                f"### Analysis & Summary: {doc_title}\n\n"
+                f"**Source Document**: `{top_src.doc_source}`\n\n"
+                f"**Key Findings from Retrieved Passages**:\n"
+                f"{summary_body}\n\n"
+                f"*Note: Synthesized via local extractive engine with {len(key_points)} grounded citations.*"
+            )
+            return response
+
+        # Specific Question Handling
         stop_words = {
             "what", "is", "the", "a", "an", "and", "or", "of", "in", "to", "for",
-            "how", "does", "do", "explain", "describe", "tell", "me", "about",
-            "are", "why", "with", "by", "from", "on"
+            "how", "does", "do", "tell", "me", "about", "are", "why", "with", "by", "from"
         }
-        query_terms = [
-            t.lower() for t in re.findall(r"\b[a-zA-Z0-9_\-]{3,}\b", query)
-            if t.lower() not in stop_words
-        ]
+        query_terms = [t for t in re.findall(r"\b[a-z0-9_-]{3,}\b", clean_q) if t not in stop_words]
 
-        # Extract most informative sentences from top passages
         answers_with_citations: List[str] = []
-        cited_indices: List[int] = []
-
         for i, src in enumerate(sources[:3], start=1):
-            sentences = re.split(r"(?<=[.!?])\s+", src.text)
-            matched_sentences = []
+            sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", src.text) if len(s.strip()) > 25]
+            best_sentence = None
+            best_overlap = 0
 
             for s in sentences:
                 s_lower = s.lower()
-                # Check for overlap with query terms
-                matches = sum(1 for term in query_terms if term in s_lower)
-                if matches > 0:
-                    matched_sentences.append((matches, s))
+                overlap = sum(1 for term in query_terms if term in s_lower)
+                if overlap > best_overlap:
+                    best_overlap = overlap
+                    best_sentence = s
 
-            if matched_sentences:
-                matched_sentences.sort(key=lambda x: x[0], reverse=True)
-                best_sentence = matched_sentences[0][1].strip()
+            if best_sentence and best_overlap > 0:
                 answers_with_citations.append(f"{best_sentence} [{i}]")
-                cited_indices.append(i)
-            elif i == 1:
-                # If first top result is highly relevant score, include its main opening
-                first_sent = sentences[0].strip() if sentences else src.text.strip()
-                answers_with_citations.append(f"{first_sent} [{i}]")
-                cited_indices.append(i)
+            elif i == 1 and sentences:
+                answers_with_citations.append(f"{sentences[0]} [{i}]")
 
         if not answers_with_citations:
             return INSUFFICIENT_CONTEXT_MESSAGE
 
-        # Combine cleanly into synthesized paragraph
-        response_text = " ".join(answers_with_citations)
-        return response_text
+        return " ".join(answers_with_citations)
 
 
 class GeminiProvider(BaseLLMProvider):
@@ -149,7 +176,7 @@ class GeminiProvider(BaseLLMProvider):
             )
             return response.text or INSUFFICIENT_CONTEXT_MESSAGE
         except Exception as e:
-            return f"[Gemini Error: {e}] Falling back to offline context.\n\n" + INSUFFICIENT_CONTEXT_MESSAGE
+            return f"[Gemini API Notice: {e}]\n\n" + INSUFFICIENT_CONTEXT_MESSAGE
 
 
 class OpenAIProvider(BaseLLMProvider):
@@ -224,28 +251,43 @@ class RAGPipeline:
         self.db = database or default_db
         self.offline_provider = OfflineProvider()
 
-    def _get_provider(self) -> Tuple[str, Optional[BaseLLMProvider]]:
-        provider_name = config.llm_provider.lower()
-        if provider_name == "gemini" and config.gemini_api_key:
-            return "gemini", GeminiProvider(config.gemini_api_key, config.gemini_model)
-        elif provider_name == "openai" and config.openai_api_key:
-            return "openai", OpenAIProvider(config.openai_api_key, config.openai_model)
-        elif provider_name == "anthropic" and config.anthropic_api_key:
-            return "anthropic", AnthropicProvider(config.anthropic_api_key, config.anthropic_model)
+    def _get_provider(self, provider_override: Optional[str] = None) -> Tuple[str, Optional[BaseLLMProvider]]:
+        provider_name = (provider_override or os.getenv("LLM_PROVIDER") or config.llm_provider).lower()
+        gemini_key = os.getenv("GEMINI_API_KEY") or config.gemini_api_key
+        gemini_model = os.getenv("GEMINI_MODEL") or config.gemini_model
+        openai_key = os.getenv("OPENAI_API_KEY") or config.openai_api_key
+        openai_model = os.getenv("OPENAI_MODEL") or config.openai_model
+        anthropic_key = os.getenv("ANTHROPIC_API_KEY") or config.anthropic_api_key
+        anthropic_model = os.getenv("ANTHROPIC_MODEL") or config.anthropic_model
+
+        if provider_name == "gemini" and gemini_key:
+            return "gemini", GeminiProvider(gemini_key, gemini_model)
+        elif provider_name == "openai" and openai_key:
+            return "openai", OpenAIProvider(openai_key, openai_model)
+        elif provider_name == "anthropic" and anthropic_key:
+            return "anthropic", AnthropicProvider(anthropic_key, anthropic_model)
+        elif gemini_key and provider_name != "offline":
+            return "gemini", GeminiProvider(gemini_key, gemini_model)
         else:
             return "offline", None
 
-    def ask(self, query: str, top_k: Optional[int] = None) -> RAGResponse:
+    def ask(
+        self,
+        query: str,
+        top_k: Optional[int] = None,
+        provider_override: Optional[str] = None,
+        filter_doc_id: Optional[int] = None,
+    ) -> RAGResponse:
         """Answer a query grounded strictly in retrieved documents."""
         start_time = time.perf_counter()
         k = top_k or config.top_k
 
-        # 1. Retrieve top-k passages
-        sources = self.retriever.retrieve(query, top_k=k)
+        # 1. Retrieve top-k passages with quality filtering and deduplication
+        sources = self.retriever.retrieve(query, top_k=k, filter_doc_id=filter_doc_id)
 
-        provider_name, provider = self._get_provider()
+        provider_name, provider = self._get_provider(provider_override)
 
-        if not sources or (sources and sources[0].score < config.score_threshold):
+        if not sources or (sources and sources[0].score < 0.20):
             answer = INSUFFICIENT_CONTEXT_MESSAGE
             grounded = False
         else:
