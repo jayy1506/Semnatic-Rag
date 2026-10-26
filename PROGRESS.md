@@ -11,3 +11,4 @@
 - [Task 8 Done] Evaluation suite scripts/evaluate.py executed: generated 55 QA pairs with ground truths, evaluated across chunk sizes (300, 500, 800), achieving up to 100% Recall@5, 0.9773 MRR, and ~15ms latency. Saved to EVAL_RESULTS.md. CodeRabbit review passed.
 - [Task 9 Done] Comprehensive test suite in tests/ executed via pytest: 15/15 tests passed across db, parser, chunker, indexer, retriever, and rag. CodeRabbit review passed: 100% pass rate.
 - [Task 10 Done] Complete README.md written with Mermaid architecture diagram, benchmark metrics table, quickstart, and telemetry guidelines. All 6 acceptance criteria verified and passed. CodeRabbit review passed.
+- [UI Redesign Done] Streamlit UI transformed into an enterprise document intelligence workstation (Linear/Bloomberg aesthetic, JetBrains Mono telemetry, structured briefings, no cartoon AI tropes). Pushed to main.
