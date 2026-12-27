@@ -1,4 +1,12 @@
-# CognitiveRAG: Semantic Document Search & AI Question Answering System
+# CognitiveRAG — Semantic Search & AI Question Answering
+
+![Python](https://img.shields.io/badge/Python-3776AB) ![FAISS](https://img.shields.io/badge/FAISS-009688) ![SQLite](https://img.shields.io/badge/SQLite-646CFF) ![Streamlit](https://img.shields.io/badge/Streamlit-3ECF8E)
+
+**Local-first document retrieval and pluggable AI generation**
+
+[Evaluation](EVAL_RESULTS.md) · [Source](src/) · [Tests](tests/)
+
+---
 
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![FAISS](https://img.shields.io/badge/Vector%20Store-FAISS%20IndexFlatIP-green.svg)](https://github.com/facebookresearch/faiss)
@@ -168,3 +176,7 @@ This updates [data/eval/questions.json](data/eval/questions.json) and regenerate
 - **Zero API keys committed**: `.env` and `.streamlit/secrets.toml` are excluded in `.gitignore`.
 - **SQL Injection Immune**: All database interactions in `src/db.py` strictly use parameterized queries (`?`).
 - **Local-first execution**: Embeddings (`all-MiniLM-L6-v2`) and vector search (`FAISS`) run 100% locally on your CPU with zero telemetry leaks.
+
+---
+
+Maintained by [Jay Thakre](https://github.com/jayy1506).
